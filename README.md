@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AfroMarry - African Marriage Traditions Platform
 
 A comprehensive web application that celebrates love across African traditions, providing cultural education, marketplace, expert consultation services, and community engagement.
@@ -368,3 +369,7 @@ For support, email support@afromarry.com or create an issue in the repository.
 ---
 
 **AfroMarry** - Celebrating love across African traditions ❤️
+=======
+# afromarry_app_free
+AfroMarry is a digital marketplace that centralizes and preserves Africa’s diverse marriage traditions. It addresses cultural misunderstandings and unlocks economic opportunities by organizing tribe-specific information and linking users to authentic wedding resources, bridging gaps in inter-ethnic and diaspora marriages.
+>>>>>>> 7d1a9f0290883f552d8178ac0af2c208b743e5b2
