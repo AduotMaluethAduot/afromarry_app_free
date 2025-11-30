@@ -51,12 +51,12 @@ function setupCartEventListeners() {
 async function addToCart(productId) {
     if (!currentUser) {
         const redirect = encodeURIComponent('/AfroMarry/pages/cart.php');
-        window.location.href = `/AfroMarry/auth/login.php?redirect=${redirect}`;
+        window.location.href = authUrl(`login.php?redirect=${redirect}`);
         return;
     }
     
     try {
-        const response = await fetch('/AfroMarry/actions/cart.php', {
+        const response = await fetch(actionUrl('cart.php'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -87,7 +87,7 @@ async function loadCart() {
     if (!currentUser) return;
     
     try {
-        const response = await fetch('/AfroMarry/actions/cart.php');
+        const response = await fetch(actionUrl('cart.php'));
         const data = await response.json();
         
         if (data.success) {
@@ -123,7 +123,7 @@ async function updateCartQuantity(productId, action) {
     }
     
     try {
-        const response = await fetch(`/AfroMarry/actions/cart.php/${cartItem.id}`, {
+        const response = await fetch(actionUrl(`cart.php/${cartItem.id}`), {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -152,7 +152,7 @@ async function removeFromCart(productId) {
     if (!cartItem) return;
     
     try {
-        const response = await fetch(`/AfroMarry/actions/cart.php/${cartItem.id}`, {
+        const response = await fetch(actionUrl(`cart.php/${cartItem.id}`), {
             method: 'DELETE'
         });
         
@@ -216,14 +216,14 @@ function displayCartItems() {
                 <i class="fas fa-shopping-cart"></i>
                 <h3>Your cart is empty</h3>
                 <p>Add some beautiful cultural items to get started!</p>
-                <a href="/AfroMarry/index.php#marketplace" class="btn-primary">Browse Products</a>
+                <a href="index.php#marketplace" class="btn-primary">Browse Products</a>
             </div>
         `;
         return;
     }
     
     cartItemsContainer.innerHTML = marketplace.cart.map(item => {
-        const safeImg = item.image && String(item.image).trim() ? item.image : `/AfroMarry/assets/img/placeholder-product.svg`;
+        const safeImg = item.image && String(item.image).trim() ? item.image : assetUrl('img/placeholder-product.svg');
         return `
         <div class="cart-item">
             <img src="${safeImg}" alt="${item.name}" class="cart-item-image">
@@ -249,7 +249,7 @@ function displayCartItems() {
 function proceedToCheckout() {
     if (!currentUser) {
         const redirect = encodeURIComponent('/AfroMarry/pages/cart.php');
-        window.location.href = `/AfroMarry/auth/login.php?redirect=${redirect}`;
+        window.location.href = authUrl(`login.php?redirect=${redirect}`);
         return;
     }
     
@@ -258,7 +258,7 @@ function proceedToCheckout() {
         return;
     }
     
-    window.location.href = '/AfroMarry/pages/checkout.php';
+    window.location.href = pageUrl('checkout.php');
 }
 
 // Clear cart
@@ -268,7 +268,7 @@ async function clearCart() {
     try {
         // Remove all items from cart
         for (const item of marketplace.cart) {
-            await fetch(`actions/cart.php/${item.id}`, {
+            await fetch(actionUrl(`cart.php/${item.id}`), {
                 method: 'DELETE'
             });
         }

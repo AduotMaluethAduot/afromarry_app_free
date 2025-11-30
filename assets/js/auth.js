@@ -16,8 +16,8 @@ console.log('✅ auth.js loaded successfully');
 // Configuration & Constants
 // ---------------------------- 
 const REDIRECT_PATHS = {
-  DASHBOARD: '/AfroMarry/pages/dashboard.php',
-  LOGIN: '/AfroMarry/auth/login.php'
+  DASHBOARD: pageUrl('dashboard.php'),
+  LOGIN: authUrl('login.php')
 };
 
 const VALIDATION_RULES = {

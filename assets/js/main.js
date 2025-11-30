@@ -45,7 +45,7 @@ function initializeApp() {
 function requireAuthOrRedirect() {
     if (!currentUser) {
         const redirect = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
-        window.location.href = `/AfroMarry/auth/login.php?redirect=${redirect}`;
+        window.location.href = authUrl(`login.php?redirect=${redirect}`);
         return false;
     }
     return true;
@@ -1014,10 +1014,10 @@ function openDowryCalculator() {
 // Tools navigation helpers
 window.goToPlanner = function () {
     if (!requireAuthOrRedirect()) return;
-    window.location.href = '/AfroMarry/pages/planner.php';
+    window.location.href = pageUrl('planner.php');
 };
 
 window.goToCustomGuide = function () {
     if (!requireAuthOrRedirect()) return;
-    window.location.href = '/AfroMarry/pages/custom-guide.php';
+    window.location.href = pageUrl('custom-guide.php');
 };

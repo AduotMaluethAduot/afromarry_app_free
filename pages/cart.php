@@ -13,7 +13,7 @@ $user = getCurrentUser();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - AfroMarry</title>
-    <base href="/AfroMarry/">
+    <base href="<?php echo BASE_PATH . '/'; ?>">
     <link rel="stylesheet" href="<?php echo asset_url('css/style.css'); ?>">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -38,8 +38,8 @@ $user = getCurrentUser();
             <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
                 <h2>Shopping Cart</h2>
                 <div style="display:flex;gap:.5rem;align-items:center;">
-                    <a href="/AfroMarry/pages/dashboard.php" class="btn-secondary">Back to Dashboard</a>
-                    <a href="/AfroMarry/index.php#marketplace" class="btn-secondary">Browse Products</a>
+                    <a href="<?php echo page_url('dashboard.php'); ?>" class="btn-secondary">Back to Dashboard</a>
+                    <a href="<?php echo base_url('index.php#marketplace'); ?>" class="btn-secondary">Browse Products</a>
                 </div>
             </div>
             
@@ -86,7 +86,7 @@ $user = getCurrentUser();
         
         // Override proceedToCheckout to redirect to checkout page
         function proceedToCheckout() {
-            window.location.href = '/AfroMarry/pages/checkout.php';
+            window.location.href = '<?php echo page_url('checkout.php'); ?>';
         }
     </script>
 </body>

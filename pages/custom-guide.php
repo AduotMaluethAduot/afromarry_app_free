@@ -20,9 +20,9 @@ $user = getCurrentUser();
                 <a href="../index.php"><i class="fas fa-heart"></i><span>AfroMarry</span></a>
             </div>
             <div class="nav-menu">
-                <a href="/AfroMarry/pages/dashboard.php" class="nav-link">Dashboard</a>
-                <a href="/AfroMarry/pages/cart.php" class="nav-link">Cart</a>
-                <a href="/AfroMarry/auth/logout.php" class="nav-link">Logout</a>
+                <a href="<?php echo page_url('dashboard.php'); ?>" class="nav-link">Dashboard</a>
+                <a href="<?php echo page_url('cart.php'); ?>" class="nav-link">Cart</a>
+                <a href="<?php echo auth_url('logout.php'); ?>" class="nav-link">Logout</a>
             </div>
         </div>
     </nav>
@@ -31,7 +31,7 @@ $user = getCurrentUser();
         <div class="card" style="background:#fff;border-radius:15px;padding:2rem;box-shadow:0 5px 20px rgba(0,0,0,.1);">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <h1>Custom Cultural Guide</h1>
-                <a href="/AfroMarry/index.php#tools" class="btn-secondary">Back to Tools</a>
+                <a href="<?php echo base_url('index.php#tools'); ?>" class="btn-secondary">Back to Tools</a>
             </div>
             <p>Tell us about both partners and we’ll generate a personalized cultural guide.</p>
             <form method="post" action="#" onsubmit="event.preventDefault(); alert('Guide request submitted!');">

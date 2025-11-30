@@ -1,6 +1,27 @@
 // AfroMarry Base Path Configuration
 // Automatically detects the base path for API calls
 
+// Polyfill for crypto.randomUUID for older browsers
+if (typeof crypto === 'undefined') {
+  window.crypto = {
+    randomUUID: function() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0;
+        const v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+  };
+} else if (typeof crypto.randomUUID === 'undefined') {
+  crypto.randomUUID = function() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      const r = Math.random() * 16 | 0;
+      const v = c == 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  };
+}
+
 // Get base path from the current page location
 function getBasePath() {
     // First, try to use BASE_PATH injected from PHP
